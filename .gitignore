@@ -1,5 +1,14 @@
+.venv/
 __pycache__/
 *.pyc
-venv/
-checkpoints/
-data/
+*.pyo
+*.egg-info/
+.pytest_cache/
+.coverage
+dist/
+build/
+needle_ref/
+checkpoints/*.pt
+checkpoints/*.tota
+data/*.jsonl
+
