@@ -3,135 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TOTADIFF // ON-DEVICE DIFFUSION LLM</title>
+  <title>totadiff // on-device diffusion llm</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
-<body class="brutalist-dark">
+<body>
   <div class="terminal-shell">
     
     <header class="masthead">
       <div class="system-id">
-        <span class="crosshair-mark">+</span>
-        <div class="id-text">
-          <span class="system-name">TOTADIFF</span>
-          <span class="system-meta">// SDAN-49M PROD TERMINAL</span>
-        </div>
+        <span class="status-dot-pulse"></span>
+        <span class="system-name">totadiff</span>
+        <span class="system-meta">49.1M SDAN</span>
       </div>
 
-      
       <nav class="nav-segment">
-        <button class="nav-btn active" data-tab="tab-code">[ 01 // CODE AUTOCOMPLETE ]</button>
-        <button class="nav-btn" data-tab="tab-writing">[ 02 // WRITING &amp; DENOISE ]</button>
-        <button class="nav-btn" data-tab="tab-trajectory">[ 03 // TRAJECTORY MATRIX ]</button>
-        <button class="nav-btn" data-tab="tab-editor">[ 04 // CONNECT / API ]</button>
+        <button class="nav-btn active" data-tab="tab-code">Code Autocomplete</button>
+        <button class="nav-btn" data-tab="tab-writing">Smart Writing</button>
+        <button class="nav-btn" data-tab="tab-trajectory">Trajectory Matrix</button>
+        <button class="nav-btn" data-tab="tab-editor">Connect &amp; API</button>
       </nav>
 
-      
       <div class="telemetry-deck">
         <div class="telem-cell">
-          <span class="telem-k">LATENCY</span>
-          <span class="telem-v" id="metric-latency">-- MS</span>
+          <span class="telem-k">Latency</span>
+          <span class="telem-v" id="metric-latency">-- ms</span>
         </div>
         <div class="telem-cell">
-          <span class="telem-k">SPEED</span>
-          <span class="telem-v" id="metric-tps">-- TOK/S</span>
+          <span class="telem-k">Throughput</span>
+          <span class="telem-v" id="metric-tps">-- tok/s</span>
         </div>
         <div class="telem-cell">
-          <span class="telem-k">CONFIDENCE</span>
+          <span class="telem-k">Confidence</span>
           <span class="telem-v" id="metric-conf">--%</span>
         </div>
         <div class="telem-cell telem-device">
-          <span class="telem-k">DEVICE</span>
+          <span class="telem-k">Runtime</span>
           <span class="telem-v" id="metric-device">CPU // FP32</span>
         </div>
       </div>
     </header>
 
-    
     <main class="pane active" id="tab-code">
       <div class="grid-split">
-        
         <section class="viewport-box">
           <div class="viewport-banner">
             <div class="buffer-label">
-              <span class="tag-status">SYS:ACTIVE</span>
-              <span class="buffer-name">BUFFER: [ EDITOR.PY ]</span>
+              <div class="window-dots">
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+              </div>
+              <span class="tag-status">Active</span>
+              <span class="buffer-name">editor.py</span>
             </div>
             <div class="control-strip">
               <div class="param-box">
-                <label>STEPS:</label>
+                <label>Steps</label>
                 <select id="select-steps" class="brut-select">
-                  <option value="2">02 (FAST)</option>
-                  <option value="4" selected>04 (BALANCED)</option>
-                  <option value="8">08 (DEEP)</option>
+                  <option value="2">2 (Fast)</option>
+                  <option value="4" selected>4 (Balanced)</option>
+                  <option value="8">8 (Deep)</option>
                 </select>
               </div>
               <div class="param-box">
-                <label>INFILL_LEN:</label>
+                <label>Infill</label>
                 <select id="select-tokens" class="brut-select">
-                  <option value="8">08 TOKENS</option>
-                  <option value="16">16 TOKENS</option>
-                  <option value="24" selected>24 TOKENS</option>
-                  <option value="32">32 TOKENS</option>
+                  <option value="8">8 Tokens</option>
+                  <option value="16">16 Tokens</option>
+                  <option value="24" selected>24 Tokens</option>
+                  <option value="32">32 Tokens</option>
                 </select>
               </div>
               <label class="param-toggle">
                 <input type="checkbox" id="check-single-line" checked>
-                <span>SINGLE-LINE</span>
+                <span>Single-line</span>
               </label>
-              <button class="brut-btn" id="btn-clear-code">[ CLEAR ]</button>
+              <button class="brut-btn" id="btn-clear-code">Clear</button>
             </div>
           </div>
 
           <div class="editor-chassis">
             <div class="line-gutter" id="line-numbers">01</div>
             <div class="editor-surface">
-              <textarea id="code-editor" spellcheck="false" placeholder="// START TYPING OR SELECT A PRESET ON THE RIGHT.&#10;// GHOST TEXT GENERATES IN REAL-TIME VIA BIDIRECTIONAL REVERSE DIFFUSION.&#10;// PRESS [TAB] TO COMMIT INFILLING."></textarea>
+              <textarea id="code-editor" spellcheck="false" placeholder="// Start typing or choose a preset on the right.&#10;// Ghost text generates in real-time via bidirectional discrete diffusion.&#10;// Press [Tab] to accept."></textarea>
               <div id="ghost-layer" class="ghost-layer"></div>
             </div>
           </div>
 
           <div class="keybind-banner">
-            <span class="keybind-item"><kbd>TAB</kbd> COMMIT INFILL</span>
-            <span class="keybind-item"><kbd>ESC</kbd> PURGE GHOST</span>
-            <span class="keybind-item"><kbd>CTRL+SPACE</kbd> FORCE PASS</span>
-            <span class="meta-tag">PARALLEL DEMASKING // NO AUTOREGRESSIVE DELAY</span>
+            <span class="keybind-item"><kbd>Tab</kbd> Accept</span>
+            <span class="keybind-item"><kbd>Esc</kbd> Dismiss</span>
+            <span class="keybind-item"><kbd>Ctrl+Space</kbd> Generate</span>
+            <span class="meta-tag">Parallel Demasking // Zero Autoregressive Latency</span>
           </div>
         </section>
 
-        
         <aside class="sidebar-box">
           <div class="sub-panel">
-            <div class="panel-tag">[ SYNTAX PRESETS ]</div>
+            <div class="panel-tag">Presets</div>
             <div class="presets-matrix">
               <button class="brut-preset" data-preset="python-fib">
                 <span class="p-num">01</span>
-                <span class="p-name">FIBONACCI</span>
+                <span class="p-name">Fibonacci</span>
                 <span class="p-meta">Recursive branching</span>
               </button>
               <button class="brut-preset" data-preset="python-quick">
                 <span class="p-num">02</span>
-                <span class="p-name">QUICKSORT</span>
+                <span class="p-name">Quicksort</span>
                 <span class="p-meta">Pivot partitioning</span>
               </button>
               <button class="brut-preset" data-preset="python-class">
                 <span class="p-num">03</span>
-                <span class="p-name">USER CLASS</span>
+                <span class="p-name">User Class</span>
                 <span class="p-meta">Constructor init</span>
               </button>
               <button class="brut-preset" data-preset="python-try">
                 <span class="p-num">04</span>
-                <span class="p-name">TRY-EXCEPT</span>
+                <span class="p-name">Try-Except</span>
                 <span class="p-meta">Error boundary</span>
               </button>
               <button class="brut-preset" data-preset="python-loop">
                 <span class="p-num">05</span>
-                <span class="p-name">FILTER LOOP</span>
+                <span class="p-name">Filter Loop</span>
                 <span class="p-meta">Conditional iter</span>
               </button>
               <button class="brut-preset" data-preset="js-fetch">
                 <span class="p-num">06</span>
-                <span class="p-name">ASYNC FETCH</span>
+                <span class="p-name">Async Fetch</span>
                 <span class="p-meta">Network I/O block</span>
               </button>
             </div>
@@ -139,189 +137,188 @@
 
           <div class="sub-panel">
             <div class="panel-tag">
-              <span>[ DIFFUSION STEP DECOMPOSITION ]</span>
-              <span id="code-step-indicator">04 STEPS</span>
+              <span>Step Decomposition</span>
+              <span id="code-step-indicator">4 Steps</span>
             </div>
             <div class="trajectory-stream" id="code-trajectory-steps">
               <div class="empty-state">
-                <span class="empty-ascii">[ STANDBY ]</span>
-                <p>Type code in the editor to inspect real-time parallel unmasking stages.</p>
+                <span class="empty-ascii">[ Standby ]</span>
+                <p>Type in the editor to inspect real-time parallel unmasking stages.</p>
               </div>
             </div>
           </div>
 
           <div class="sub-panel arch-spec">
-            <div class="panel-tag">[ ARCHITECTURE METRICS ]</div>
+            <div class="panel-tag">Specifications</div>
             <div class="spec-table">
-              <div class="spec-row"><span>PARAMS:</span><strong>49,091,341 (49.1M)</strong></div>
-              <div class="spec-row"><span>LAYERS:</span><strong>12 SDAN BLOCKS</strong></div>
-              <div class="spec-row"><span>ATTENTION:</span><strong>8Q / 4KV HEADS (GQA)</strong></div>
-              <div class="spec-row"><span>VOCABULARY:</span><strong>8,192 BPE TOKENS</strong></div>
-              <div class="spec-row"><span>INFERENCE:</span><strong>PARALLEL BIDIRECTIONAL</strong></div>
+              <div class="spec-row"><span>Parameters</span><strong>49,091,341 (49.1M)</strong></div>
+              <div class="spec-row"><span>Layers</span><strong>12 SDAN Blocks</strong></div>
+              <div class="spec-row"><span>Attention</span><strong>8Q / 4KV Heads (GQA)</strong></div>
+              <div class="spec-row"><span>Vocabulary</span><strong>8,192 BPE Tokens</strong></div>
+              <div class="spec-row"><span>Decoding</span><strong>Parallel Bidirectional</strong></div>
             </div>
           </div>
         </aside>
       </div>
     </main>
 
-    
     <main class="pane" id="tab-writing">
       <div class="grid-split">
         <section class="viewport-box">
           <div class="viewport-banner">
             <div class="buffer-label">
-              <span class="tag-status">MODE:PROSE</span>
-              <span class="buffer-name">BUFFER: [ PROSE_EDITOR.TXT ]</span>
+              <div class="window-dots">
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+              </div>
+              <span class="tag-status">Prose</span>
+              <span class="buffer-name">writing.txt</span>
             </div>
             <div class="control-strip">
               <div class="param-box">
-                <label>OPERATOR:</label>
+                <label>Task</label>
                 <select id="writing-task-select" class="brut-select">
-                  <option value="smart-compose">01: SMART COMPOSE (CONTINUE)</option>
-                  <option value="fill-blanks">02: INFILL BLANKS [MASK]</option>
-                  <option value="denoise">03: TYPO &amp; ERROR DENOISE</option>
+                  <option value="smart-compose">Smart Compose (Continue)</option>
+                  <option value="fill-blanks">Infill Blanks [MASK]</option>
+                  <option value="denoise">Typo &amp; Error Denoise</option>
                 </select>
               </div>
-              <button class="brut-btn btn-highlight" id="btn-run-writing">[ EXECUTE DIFFUSION ]</button>
-              <button class="brut-btn" id="btn-clear-writing">[ CLEAR ]</button>
+              <button class="brut-btn btn-highlight" id="btn-run-writing">Execute Diffusion</button>
+              <button class="brut-btn" id="btn-clear-writing">Clear</button>
             </div>
           </div>
 
           <div class="editor-chassis">
             <div class="editor-surface writing-surface">
-              <textarea id="writing-editor" spellcheck="false" placeholder="// WRITE OR PASTE TEXT HERE.&#10;&#10;// TASK 01: SMART COMPOSE — Ghost words appear at cursor. Press [Tab] to accept.&#10;// TASK 02: FILL-IN-THE-BLANK — Insert [MASK] or ___ to inpaint words bidirectionally.&#10;// TASK 03: TYPO DENOISE — Wrap typos like ~anounce~ or ~releaze~ to restore in-place."></textarea>
+              <textarea id="writing-editor" spellcheck="false" placeholder="// Write or paste text here.&#10;&#10;// Task 1: Smart Compose — suggestions appear at cursor. Press [Tab] to accept.&#10;// Task 2: Fill-in-the-Blank — insert [MASK] or ___ to inpaint words bidirectionally.&#10;// Task 3: Typo Denoise — wrap typos like ~anounce~ or ~releaze~ to restore in-place."></textarea>
               <div id="writing-ghost-layer" class="ghost-layer writing-ghost"></div>
             </div>
           </div>
 
           <div class="keybind-banner">
-            <span class="keybind-item"><kbd>TAB</kbd> COMMIT PROSE SUGGESTION</span>
-            <span class="keybind-item"><kbd>CTRL+ENTER</kbd> EXECUTE OPERATOR</span>
-            <span class="meta-tag">BIDIRECTIONAL CONTEXTUAL RESTORATION</span>
+            <span class="keybind-item"><kbd>Tab</kbd> Accept</span>
+            <span class="keybind-item"><kbd>Ctrl+Enter</kbd> Execute</span>
+            <span class="meta-tag">Bidirectional Contextual Restoration</span>
           </div>
         </section>
 
-        
         <aside class="sidebar-box">
           <div class="sub-panel">
-            <div class="panel-tag">[ PROSE &amp; DENOISE PRESETS ]</div>
+            <div class="panel-tag">Prose Presets</div>
             <div class="presets-matrix">
               <button class="brut-preset writing-preset" data-wpreset="email-followup">
                 <span class="p-num">P1</span>
-                <span class="p-name">EMAIL COMPOSE</span>
+                <span class="p-name">Email Compose</span>
                 <span class="p-meta">Continuation from prompt</span>
               </button>
               <button class="brut-preset writing-preset" data-wpreset="fill-transition">
                 <span class="p-num">P2</span>
-                <span class="p-name">MIDDLE-OUT INFILL</span>
-                <span class="p-meta">Fill [MASK] between sentences</span>
+                <span class="p-name">Middle-Out</span>
+                <span class="p-meta">Fill [MASK] span</span>
               </button>
               <button class="brut-preset writing-preset" data-wpreset="typo-repair">
                 <span class="p-num">P3</span>
-                <span class="p-name">TYPO REPAIR</span>
-                <span class="p-meta">Inpainting ~corrupted~ words</span>
+                <span class="p-name">Typo Repair</span>
+                <span class="p-meta">Inpainting ~corrupted~</span>
               </button>
               <button class="brut-preset writing-preset" data-wpreset="pr-summary">
                 <span class="p-num">P4</span>
-                <span class="p-name">PR CHANGELOG</span>
-                <span class="p-meta">Technical release prose</span>
+                <span class="p-name">PR Changelog</span>
+                <span class="p-meta">Release notes prose</span>
               </button>
             </div>
           </div>
 
           <div class="sub-panel output-panel">
             <div class="panel-tag">
-              <span>[ DIFFUSION DE-NOISED OUTPUT ]</span>
-              <span id="writing-status-label">READY</span>
+              <span>Denoised Output</span>
+              <span id="writing-status-label">Ready</span>
             </div>
             <div class="brut-result-box" id="writing-result-box">
-              <span class="empty-state-text">// Awaiting operator input or [Execute Diffusion] trigger.</span>
+              <span class="empty-state-text">Awaiting input or [Execute Diffusion] trigger.</span>
             </div>
           </div>
 
           <div class="sub-panel arch-spec">
-            <div class="panel-tag">[ THEORETICAL ADVANTAGE ]</div>
+            <div class="panel-tag">Diffusion Intuition</div>
             <p class="brut-notes">
-              Conventional autoregressive LLMs (GPT, LLaMA) are restricted to left-to-right generation. Diffusion models denoise arbitrary spatial spans simultaneously, conditioning on both historical prefix and forward suffix tokens without context scrambling.
+              Conventional autoregressive LLMs (GPT, LLaMA) are restricted to strictly sequential left-to-right decoding. Discrete diffusion denoises arbitrary spatial token spans simultaneously, conditioning on both prefix and suffix context natively without token scrambling.
             </p>
           </div>
         </aside>
       </div>
     </main>
 
-    
     <main class="pane" id="tab-trajectory">
       <div class="trajectory-workbench">
         <div class="workbench-bar">
           <div class="field-pair">
             <div class="input-unit">
-              <span class="input-tag">PREFIX // ANCHOR (CLAMPED LEFT)</span>
+              <span class="input-tag">Prefix (Left Context Anchor)</span>
               <input type="text" id="traj-prefix" value="def fibonacci(n: int) -> int:" class="brut-input">
             </div>
             <div class="input-unit">
-              <span class="input-tag">SUFFIX // ANCHOR (CLAMPED RIGHT)</span>
+              <span class="input-tag">Suffix (Right Context Anchor)</span>
               <input type="text" id="traj-suffix" value="    return n" class="brut-input">
             </div>
           </div>
           <div class="action-unit">
             <div class="param-box">
-              <label>INFILL_LEN:</label>
+              <label>Infill Tokens</label>
               <select id="traj-tokens" class="brut-select">
-                <option value="8">08 TOKENS</option>
-                <option value="16" selected>16 TOKENS</option>
-                <option value="24">24 TOKENS</option>
+                <option value="8">8 Tokens</option>
+                <option value="16" selected>16 Tokens</option>
+                <option value="24">24 Tokens</option>
               </select>
             </div>
             <div class="param-box">
-              <label>STEPS:</label>
+              <label>Steps</label>
               <select id="traj-steps" class="brut-select">
-                <option value="2">02 STEPS</option>
-                <option value="4" selected>04 STEPS</option>
-                <option value="8">08 STEPS</option>
+                <option value="2">2 Steps</option>
+                <option value="4" selected>4 Steps</option>
+                <option value="8">8 Steps</option>
               </select>
             </div>
-            <button class="brut-btn btn-highlight" id="btn-run-trajectory">[ RUN REVERSE DIFFUSION ]</button>
+            <button class="brut-btn btn-highlight" id="btn-run-trajectory">Run Reverse Diffusion</button>
           </div>
         </div>
 
         <div class="trajectory-matrix-deck">
-          
           <div class="scrubber-card">
             <div class="card-bar">
-              <span class="card-title">STEP SCRUBBER MATRIX</span>
-              <span class="step-flag" id="current-step-badge">STEP 04 / 04 (FINAL CRYSTALLIZED)</span>
+              <span class="card-title">Step Scrubber</span>
+              <span class="step-flag" id="current-step-badge">Step 4 / 4 (Crystallized)</span>
             </div>
             <div class="slider-wrapper">
               <input type="range" id="traj-slider" min="0" max="4" value="4" step="1" class="brut-range">
               <div class="ticks-scale" id="slider-ticks">
-                <span>T=1.0 (MASK)</span>
-                <span>STEP 01</span>
-                <span>STEP 02</span>
-                <span>STEP 03</span>
-                <span>STEP 04 (CLEAN)</span>
+                <span>T=1.0 (Mask)</span>
+                <span>Step 1</span>
+                <span>Step 2</span>
+                <span>Step 3</span>
+                <span>Step 4 (Clean)</span>
               </div>
             </div>
           </div>
 
-          
           <div class="matrix-stage-card">
             <div class="card-bar">
-              <span class="card-title">SPATIAL TOKEN STATE MATRIX</span>
+              <span class="card-title">Spatial Token State</span>
               <div class="matrix-legend">
-                <span class="legend-cell"><span class="block-sym sym-high"></span> HIGH CONFIDENCE (>80%)</span>
-                <span class="legend-cell"><span class="block-sym sym-med"></span> REFINED (60-80%)</span>
-                <span class="legend-cell"><span class="block-sym sym-mask"></span> MASKED [M]</span>
+                <span class="legend-cell"><span class="block-sym sym-high"></span> Confident (>80%)</span>
+                <span class="legend-cell"><span class="block-sym sym-med"></span> Refined (60-80%)</span>
+                <span class="legend-cell"><span class="block-sym sym-mask"></span> Masked [M]</span>
               </div>
             </div>
             <div class="token-cells-grid" id="tokens-flow-container">
-              <div class="empty-state-text">// Trigger [Run Reverse Diffusion] to inspect spatial token state.</div>
+              <div class="empty-state-text">Trigger [Run Reverse Diffusion] to inspect spatial unmasking.</div>
             </div>
           </div>
 
-          
           <div class="chronology-card">
             <div class="card-bar">
-              <span class="card-title">CHRONOLOGICAL STAGES (t=1.0 &rarr; t=0.0)</span>
+              <span class="card-title">Chronological Unmasking Stages (t=1.0 &rarr; t=0.0)</span>
             </div>
             <div class="stages-breakdown" id="all-steps-list"></div>
           </div>
@@ -329,20 +326,18 @@
       </div>
     </main>
 
-    
     <main class="pane" id="tab-editor">
       <div class="connect-workbench">
         <div class="connect-header">
-          <h2>DEVELOPER INTEGRATION // OPENAI COMPATIBLE</h2>
-          <p>TotaDiff runs an ultra-low latency inference server with OpenAI drop-in support at <code>http://localhost:8080/v1/completions</code>.</p>
+          <h2>Developer Integration // OpenAI Compatible</h2>
+          <p>TotaDiff provides an ultra-low latency inference server with OpenAI drop-in support at <code>http://localhost:8080/v1/completions</code>.</p>
         </div>
 
         <div class="connect-grid">
-          
           <div class="connect-card">
             <div class="card-bar">
-              <span class="card-title">[ 01 // CONTINUE.DEV / VS CODE / JETBRAINS ]</span>
-              <button class="brut-btn btn-sm" id="btn-copy-continue">[ COPY JSON ]</button>
+              <span class="card-title">Continue.dev / VS Code / JetBrains</span>
+              <button class="brut-btn btn-sm" id="btn-copy-continue">Copy JSON</button>
             </div>
             <p class="connect-desc">Append to your <code>~/.continue/config.json</code> under <code>tabAutocompleteModel</code>:</p>
             <div class="code-terminal">
@@ -364,11 +359,10 @@
             </div>
           </div>
 
-          
           <div class="connect-card">
             <div class="card-bar">
-              <span class="card-title">[ 02 // DIRECT HTTP API (CURL) ]</span>
-              <button class="brut-btn btn-sm" id="btn-copy-curl">[ COPY CURL ]</button>
+              <span class="card-title">Direct HTTP API (cURL)</span>
+              <button class="brut-btn btn-sm" id="btn-copy-curl">Copy cURL</button>
             </div>
             <p class="connect-desc">Raw HTTP JSON request format for native editor bindings and CLI integration:</p>
             <div class="code-terminal">
@@ -382,18 +376,17 @@
   }'</code></pre>
             </div>
 
-            
             <div class="hardware-spec-box">
               <div class="card-bar">
-                <span class="card-title">RUNTIME ENGINE ATTRIBUTES</span>
+                <span class="card-title">Runtime Engine Attributes</span>
               </div>
               <div class="spec-grid-cells">
-                <div class="cell-pair"><span class="k">PARAMETER_COUNT:</span><strong class="v" id="spec-params">49,091,341 (49.1M)</strong></div>
-                <div class="cell-pair"><span class="k">ARCHITECTURE:</span><strong class="v">SDAN (Simple Diffusion Attention)</strong></div>
-                <div class="cell-pair"><span class="k">GEOMETRY:</span><strong class="v">12 Layers // 8 Heads // 4 KV Heads (GQA)</strong></div>
-                <div class="cell-pair"><span class="k">PRECISION:</span><strong class="v" id="spec-quant">4-Bit Quantized Container (.tota)</strong></div>
-                <div class="cell-pair"><span class="k">TOKENIZER:</span><strong class="v">8,192 ByteLevel Subword BPE</strong></div>
-                <div class="cell-pair"><span class="k">CONTEXT_WINDOW:</span><strong class="v">1,024 Tokens</strong></div>
+                <div class="cell-pair"><span class="k">Parameters</span><strong class="v" id="spec-params">49,091,341 (49.1M)</strong></div>
+                <div class="cell-pair"><span class="k">Architecture</span><strong class="v">SDAN (Diffusion Attention)</strong></div>
+                <div class="cell-pair"><span class="k">Geometry</span><strong class="v">12 Layers // 8Q / 4KV (GQA)</strong></div>
+                <div class="cell-pair"><span class="k">Precision</span><strong class="v" id="spec-quant">4-Bit Container (.tota)</strong></div>
+                <div class="cell-pair"><span class="k">Tokenizer</span><strong class="v">8,192 Subword BPE</strong></div>
+                <div class="cell-pair"><span class="k">Context</span><strong class="v">1,024 Tokens</strong></div>
               </div>
             </div>
           </div>
@@ -401,20 +394,19 @@
       </div>
     </main>
 
-    
     <footer class="bottom-status">
       <div class="status-left">
         <span class="status-indicator"></span>
-        <span class="status-text">TOTADIFF INFERENCE ENGINE: ONLINE</span>
-        <span class="divider">|</span>
-        <span class="status-meta">MODEL: SDAN-BASE [49M]</span>
+        <span class="status-text">Engine Online</span>
+        <span class="divider">/</span>
+        <span class="status-meta">SDAN 49.1M</span>
       </div>
       <div class="status-right">
-        <span>ZERO AUTOREGRESSION</span>
-        <span class="divider">|</span>
-        <span>BIDIRECTIONAL INFILLING</span>
-        <span class="divider">|</span>
-        <span>LATENCY &lt; 70MS CPU</span>
+        <span>Zero Autoregression</span>
+        <span class="divider">/</span>
+        <span>Parallel Bidirectional Infilling</span>
+        <span class="divider">/</span>
+        <span>&lt;35ms GPU &bull; &lt;90ms CPU</span>
       </div>
     </footer>
   </div>
